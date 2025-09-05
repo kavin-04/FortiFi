@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS variables for your theme */
+:root {
+  --color-dark-bg: #0f172a;
+  --color-panel-bg: #1e293b;
+  --color-accent: #3b82f6;
+  --color-light-text: #e2e8f0;
+  --color-muted-text: #94a3b8;
+  --color-neon-blue: #0ea5e9;
+  --color-neon-white: #e2e8f0;
+  --color-neon-green: #22c55e;
+}
+
+/* Base styles using custom variables */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-dark-bg);
+  color: var(--color-light-text);
+}
+
+/* New: Transparent panel background for transparency */
+.bg-transparent-panel {
+  background-color: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(8px);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+/* Hover effect with neon blue glow */
+.bg-transparent-panel:hover {
+  box-shadow: 0 0 15px 5px var(--color-neon-blue);
+}
+
+/* New: Wi-Fi Logo Photo Frame - Corrected with more waves and blinking */
+.wifi-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 150px;
+  position: relative;
+}
+
+/* Innermost wave */
+.wifi-logo-frame::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--color-neon-blue);
+  width: 80px;
+  height: 80px;
+  border-width: 5px;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: pulse-wifi 2s infinite ease-in-out;
+  animation-delay: 0s;
+}
+
+/* Middle wave */
+.wifi-logo-frame::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--color-neon-blue);
+  width: 110px;
+  height: 110px;
+  border-width: 5px;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: pulse-wifi 2s infinite ease-in-out;
+  animation-delay: 0.5s;
+}
+
+/* Outermost wave */
+/* Note: The image itself is part of the `wifi-logo-frame` container, so it acts as a base for the waves. */
+.wifi-logo-frame > img {
+  position: relative; /* Ensure the image stays on top of the waves */
+  z-index: 100;
+}
+
+@keyframes pulse-wifi {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+
+/* Blinking animation for text */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1.5s linear infinite;
+}
+
+/* Existing utility classes for clarity */
+.bg-security-dark {
+  background-color: var(--color-dark-bg);
+}
+
+.bg-security-panel {
+  background-color: var(--color-panel-bg);
+}
+
+.text-security-light {
+  color: var(--color-light-text);
+}
+
+.text-security-muted {
+  color: var(--color-muted-text);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.btn-accent:hover {
+  background-color: #2563eb;
+}
