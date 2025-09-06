@@ -25,7 +25,7 @@ function AnalyzerDashboard({ setAnalysisStatus, setAnalysisLog, analysisLog, ana
 
         if (urlAnalysisScore > 50) {
           status = "Unsafe";
-        } else if (urlAnalysisScore > 0) {
+        } else if (urlAnalysisScore > 0 && urlAnalysisScore < 25) {
           status = "Risky";
         }
 
